@@ -6,6 +6,7 @@ Thursday 3 December 2026. Standard library + Pillow only, no network,
 no timestamps, no randomness: two runs write byte-identical PNGs.
 """
 import os
+from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -17,10 +18,11 @@ RED = (140, 29, 24)
 GREY = (110, 105, 95)
 LIGHT_RULE = (180, 172, 155)
 
-SERIF = "/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf"
-SERIF_BOLD = "/usr/share/fonts/truetype/noto/NotoSerif-Bold.ttf"
-SERIF_ITALIC = "/usr/share/fonts/truetype/noto/NotoSerif-Italic.ttf"
-SANS_BOLD = "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
+FONTS = Path(__file__).resolve().parent / "fonts"
+SERIF = str(FONTS / "NotoSerif-Regular.ttf")
+SERIF_BOLD = str(FONTS / "NotoSerif-Bold.ttf")
+SERIF_ITALIC = str(FONTS / "NotoSerif-Italic.ttf")
+SANS_BOLD = str(FONTS / "NotoSans-Bold.ttf")
 
 
 def font(path, size):
